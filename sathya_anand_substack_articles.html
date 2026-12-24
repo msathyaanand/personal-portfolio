@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sathya Anand — Substack Articles Grid (89 Posts)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,400&display=swap');
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Clean Modern Theme */
+    body[data-theme="modern"] {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    body[data-theme="modern"] .article-box {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    body[data-theme="modern"] .article-box:hover {
+      transform: translateY(-2px);
+      border-color: #ff6719;
+      box-shadow: 0 10px 24px -12px rgba(255, 103, 25, 0.25), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+    }
+    body[data-theme="modern"] .article-title {
+      font-family: 'Inter', sans-serif;
+      color: #0f172a;
+    }
+    body[data-theme="modern"] .article-box:hover .article-title {
+      color: #ea580c;
+    }
+    body[data-theme="modern"] .article-tag {
+      background-color: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #ffedd5;
+    }
+    body[data-theme="modern"] .article-read-link {
+      color: #ea580c;
+    }
+
+    /* Editorial Paper Theme */
+    body[data-theme="editorial"] {
+      background-color: #f3efe6;
+      color: #1c1b18;
+    }
+    body[data-theme="editorial"] .page-header,
+    body[data-theme="editorial"] .controls-bar {
+      background-color: #faf7f0;
+      border-color: #1c1b18;
+    }
+    body[data-theme="editorial"] .article-box {
+      background-color: #faf7f0;
+      border: 1.5px solid #1c1b18;
+      border-radius: 4px;
+      box-shadow: 3px 3px 0 #1c1b18;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    body[data-theme="editorial"] .article-box:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 #1c1b18;
+    }
+    body[data-theme="editorial"] .article-title {
+      font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+      color: #1c1b18;
+    }
+    body[data-theme="editorial"] .article-box:hover .article-title {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    body[data-theme="editorial"] .article-tag {
+      background-color: #1c1b18;
+      color: #faf7f0;
+      border: 1px solid #1c1b18;
+      border-radius: 2px;
+    }
+    body[data-theme="editorial"] .article-read-link {
+      color: #1c1b18;
+      font-weight: 700;
+    }
+
+    .article-cover-wrap {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      overflow: hidden;
+      background-color: #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    body[data-theme="editorial"] .article-cover-wrap {
+      background-color: #e7e2d5;
+      border-bottom: 1.5px solid #1c1b18;
+    }
+    .article-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease, filter 0.3s ease;
+    }
+    .article-box:hover .article-cover-img {
+      transform: scale(1.04);
+    }
+    body[data-theme="editorial"] .article-cover-img {
+      filter: grayscale(25%) contrast(1.04);
+    }
+    body[data-theme="editorial"] .article-box:hover .article-cover-img {
+      filter: grayscale(0%) contrast(1);
+    }
+    .article-cover-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #9a3412 100%);
+      color: #f8fafc;
+    }
+    body[data-theme="editorial"] .article-cover-fallback {
+      background: linear-gradient(135deg, #292524 0%, #1c1b18 100%);
+      color: #faf7f0;
+    }
+
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body data-theme="modern" class="min-h-screen antialiased">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Top Header -->
+    <header class="page-header bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 mb-5 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-800">
+              Substack Archive
+            </span>
+            <span class="text-xs font-medium text-slate-500">Jan 20, 2025 – Dec 23, 2026</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
+            Sathya Anand — Published Articles
+          </h1>
+          <p class="text-sm text-slate-600 mt-1">
+            All <strong id="total-count-text">89</strong> published posts from
+            <a href="https://substack.com/@sathyaanand" target="_blank" rel="noopener noreferrer" class="text-orange-600 hover:underline font-medium">@sathyaanand</a>,
+            formatted in responsive cards ready to drop into your webpage.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Theme Switcher -->
+          <div class="inline-flex rounded-lg border border-slate-300 bg-slate-100 p-0.5" role="group" aria-label="Card theme">
+            <button id="theme-modern-btn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm transition">
+              Clean Modern
+            </button>
+            <button id="theme-editorial-btn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition">
+              Editorial Paper
+            </button>
+          </div>
+
+          <button id="copy-embed-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-orange-600 hover:bg-orange-700 text-white shadow-sm transition">
+            <span>Copy Webpage HTML</span>
+          </button>
+
+          <button id="view-code-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition">
+            <span>View Embed Code</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Controls & Filter Bar -->
+    <section class="controls-bar bg-white border border-slate-200 rounded-2xl p-4 mb-6 shadow-sm space-y-3.5">
+      <div class="flex flex-col md:flex-row gap-3">
+        <!-- Search -->
+        <div class="relative flex-1">
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search 89 articles by heading, subtitle, or date..."
+            class="w-full pl-3.5 pr-4 py-2 text-sm rounded-xl border border-slate-300 bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+          />
+        </div>
+
+        <!-- Year Filter & Sort -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="year-filters" class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 gap-1">
+            <button type="button" data-year="all" class="year-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white transition">All (89)</button>
+            <button type="button" data-year="2026" class="year-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:bg-white transition">2026 (20)</button>
+            <button type="button" data-year="2025" class="year-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:bg-white transition">2025 (69)</button>
+          </div>
+
+          <select id="sort-select" aria-label="Sort articles" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-300 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Topic Filter Chips + Result Count -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
+        <div id="topic-filters" class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-topic="All" class="topic-btn px-2.5 py-1 text-xs font-semibold rounded-full bg-orange-600 text-white transition">All Topics</button>
+          <button type="button" data-topic="AI Agents & Security" class="topic-btn px-2.5 py-1 text-xs font-medium rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">AI Agents & Security</button>
+          <button type="button" data-topic="Prompt Wars" class="topic-btn px-2.5 py-1 text-xs font-medium rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Prompt Wars</button>
+          <button type="button" data-topic="AI News & Briefs" class="topic-btn px-2.5 py-1 text-xs font-medium rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">AI News & Briefs</button>
+          <button type="button" data-topic="Tools & Guides" class="topic-btn px-2.5 py-1 text-xs font-medium rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Tools & Guides</button>
+        </div>
+        <div class="flex items-center gap-3 text-xs text-slate-500">
+          <span id="showing-count" class="font-medium">Showing 89 of 89 articles</span>
+          <button id="reset-filters-btn" type="button" class="hidden text-orange-600 hover:underline font-semibold">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Articles Grid -->
+    <main id="articles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></main>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-16 bg-white border border-slate-200 rounded-2xl">
+      <p class="text-base font-semibold text-slate-800">No articles match your filter.</p>
+      <p class="text-sm text-slate-500 mt-1">Try clearing your search or switching back to all years and topics.</p>
+      <button id="empty-reset-btn" type="button" class="mt-4 px-4 py-2 rounded-lg text-xs font-semibold bg-orange-600 text-white hover:bg-orange-700 transition">
+        Show All 89 Articles
+      </button>
+    </div>
+  </div>
+
+  <!-- Embed Code Modal -->
+  <div id="code-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Ready-to-Paste Webpage HTML</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Self-contained HTML &amp; CSS (no Tailwind or JavaScript required) matching your selected theme.</p>
+        </div>
+        <button id="close-modal-btn" type="button" class="px-2.5 py-1 rounded-lg text-sm font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition" aria-label="Close modal">
+          ✕
+        </button>
+      </div>
+
+      <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-4 text-xs font-medium text-slate-700">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer">
+            <input type="radio" name="export-scope" value="all" checked class="accent-orange-600" />
+            <span>All 89 articles</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer">
+            <input type="radio" name="export-scope" value="filtered" class="accent-orange-600" />
+            <span id="filtered-scope-label">Currently filtered (89)</span>
+          </label>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="modal-copy-btn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-orange-600 hover:bg-orange-700 text-white transition">
+            Copy Snippet
+          </button>
+          <button id="modal-download-btn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-900 text-white transition">
+            Download .html
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 flex-1 overflow-auto bg-slate-950">
+        <pre id="embed-code-preview" class="text-xs text-emerald-300 font-mono whitespace-pre-wrap break-all leading-relaxed"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg">
+    Copied embeddable HTML!
+  </div>
+
+  <script>
+    const ARTICLES = [
+      { id: 1, title: "The Smartest AI Model Isn’t Always the Best for Business", date: "Dec 23, 2026", year: "2026", subtitle: "They need the right intelligence at the right cost.", url: "https://sathyaanand.substack.com/p/the-smartest-ai-model-isnt-always", image: "https://substackcdn.com/image/fetch/$s_!BFRN!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3b935e19-6943-487e-ad6d-4979d56bc199_1672x941.jpeg" },
+      { id: 2, title: "Giving an AI agent a role doesn’t mean it should get full access.", date: "Dec 22, 2026", year: "2026", subtitle: "But it’s an important security gap in many AI agent systems.", url: "https://sathyaanand.substack.com/p/giving-an-ai-agent-a-role-doesnt", image: "https://substackcdn.com/image/fetch/$s_!6z53!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb38ddec0-28d0-4186-9202-a09c499fa450_1672x941.jpeg" },
+      { id: 3, title: "Google put a TPU in orbit. The real bottleneck is still broadband.", date: "Dec 21, 2026", year: "2026", subtitle: "Chips, researcher tools, and the one stat that reframes the whole recap.", url: "https://sathyaanand.substack.com/p/google-put-a-tpu-in-orbit-the-real", image: "https://substackcdn.com/image/fetch/$s_!krUf!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,$fp_!0.4831:0.4831:1.04!/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F919cab3d-e872-4b97-8377-92305aeca9f2_2048x1152.jpeg" },
+      { id: 4, title: "The Hidden Cost of AI Agents", date: "Dec 20, 2026", year: "2026", subtitle: "Your AI agent may be repeating the same work without you realizing it.", url: "https://sathyaanand.substack.com/p/the-hidden-cost-of-ai-agents", image: "https://substackcdn.com/image/fetch/$s_!HHiX!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb328535e-3705-4253-8e0f-96fe00281fc2_1672x941.png" },
+      { id: 5, title: "Your AI coding agent could leak your API keys", date: "Dec 17, 2026", year: "2026", subtitle: "One approved permission. A new destination. No new prompt.", url: "https://sathyaanand.substack.com/p/your-ai-coding-agent-could-leak-your", image: "https://substackcdn.com/image/fetch/$s_!lil1!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd8876008-e4d6-4222-8b96-656aa6103831_1672x941.jpeg" },
+      { id: 6, title: "AI Is Starting to Help Build Its Own Successors.", date: "Dec 16, 2026", year: "2026", subtitle: "The biggest shift in AI may not be what models can do for us. It may be what they can now do for the teams building them.", url: "https://sathyaanand.substack.com/p/ai-is-starting-to-help-build-its", image: "https://substackcdn.com/image/fetch/$s_!v4nH!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack.com%2Fapi%2Fv1%2Fpolymarket-embed-image%2Flargest-company-end-of-december-2026%3Ftimestamp%3D29959896" },
+      { id: 7, title: "What Makes an AI Agent Different From a Chatbot?", date: "Dec 15, 2026", year: "2026", subtitle: "Both understand instructions. Only one moves the task forward.", url: "https://sathyaanand.substack.com/p/what-makes-an-ai-agent-different", image: "https://substackcdn.com/image/fetch/$s_!akEa!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4ab314ce-32c7-40a5-a692-f1a90cc61580_1672x940.jpeg" },
+      { id: 8, title: "AI Can Now Work for 24 Hours. Can You Trust the Result?", date: "Dec 14, 2026", year: "2026", subtitle: "AI Just Got Something Most Employees Already Have", url: "https://sathyaanand.substack.com/p/ai-can-now-work-for-24-hours-can", image: "https://substackcdn.com/image/fetch/$s_!gw_u!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F839b34d4-754a-472a-8a0c-95ce2021ae9f_1671x941.jpeg" },
+      { id: 9, title: "Your AI Assistant Now Picks Its Own Skill", date: "Dec 13, 2026", year: "2026", subtitle: "The best AI assistant won’t have the most skills. It’ll know which one to use.", url: "https://sathyaanand.substack.com/p/your-ai-assistant-now-picks-its-own", image: "https://substackcdn.com/image/fetch/$s_!EocY!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3cd14173-f607-49ab-b44b-64bb5437dcfa_1672x941.jpeg" },
+      { id: 10, title: "What Happens When Your Customer Has an AI Agent?", date: "Dec 12, 2026", year: "2026", subtitle: "Your next customer may not visit your website, read your product pages, or compare your prices manually.", url: "https://sathyaanand.substack.com/p/what-happens-when-your-customer-has", image: "https://substackcdn.com/image/fetch/$s_!loE8!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F377636f4-a178-4487-b0fd-e453d7c43367_1530x2720.png" },
+      { id: 11, title: "Google Minis Cut App Switching", date: "Dec 11, 2026", year: "2026", subtitle: "Your team doesn’t have a time problem. It has a tool-switching problem.", url: "https://sathyaanand.substack.com/p/google-minis-cut-app-switching", image: "https://substackcdn.com/image/fetch/$s_!7zb5!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6f2ac5bb-b5c8-4da3-a961-a8e72dbf76c7_1672x941.jpeg" },
+      { id: 12, title: "Nano Banana 3 Edits Images in Layers.", date: "Dec 10, 2026", year: "2026", subtitle: "Check What It Fills In.", url: "https://sathyaanand.substack.com/p/nano-banana-3-edits-images-in-layers", image: "https://substackcdn.com/image/fetch/$s_!foDH!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0e2343c8-b64e-46ce-8470-f65f876dca41_1672x941.jpeg" },
+      { id: 13, title: "Your Encrypted Data May Not Stay Secret Forever", date: "Dec 7, 2026", year: "2026", subtitle: "Someone intercepts your encrypted message today. They cannot read it. So they save it.", url: "https://sathyaanand.substack.com/p/your-encrypted-data-may-not-stay", image: "https://substackcdn.com/image/fetch/$s_!KsGL!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0dcb5eef-0869-47f9-b46d-be49fb4a8abb_1152x768.jpeg" },
+      { id: 14, title: "Your AI agent is still running. Who is watching it?", date: "Dec 3, 2026", year: "2026", subtitle: "Here’s what businesses need to start doing.", url: "https://sathyaanand.substack.com/p/your-ai-agent-is-still-running-who", image: "https://substackcdn.com/image/fetch/$s_!Yycd!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fdd330825-ff91-40e5-8a0e-e067c6ea593c_1260x676.jpeg" },
+      { id: 15, title: "AI Is Becoming a Cybersecurity Researcher. But Who Controls It?", date: "Nov 19, 2026", year: "2026", subtitle: "What happens when AI can find security vulnerabilities faster than humans? And how do we make sure it only operates where it’s allowed?", url: "https://sathyaanand.substack.com/p/ai-is-becoming-a-cybersecurity-researcher", image: "https://substackcdn.com/image/fetch/$s_!_gXv!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fefaa45b8-6295-4641-a17f-c4667e4bda23_1672x941.png" },
+      { id: 16, title: "Stop Chasing AI Tools", date: "Mar 15, 2026", year: "2026", subtitle: "Master these 5 fundamentals instead", url: "https://sathyaanand.substack.com/p/stop-chasing-ai-tools", image: "https://substackcdn.com/image/fetch/$s_!ePEK!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F02e5ea31-4436-46d2-840f-4aea176574fc_1536x1024.png" },
+      { id: 17, title: "7 AI Certs That Beat a Degree", date: "Mar 8, 2026", year: "2026", subtitle: "Here’s what actually gets you hired.", url: "https://sathyaanand.substack.com/p/7-ai-certs-that-beat-a-degree", image: "https://substackcdn.com/image/fetch/$s_!GRzf!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0744d854-514b-4bed-9c89-720fb02ad201_1536x1024.png" },
+      { id: 18, title: "The Day an AI Made Me Nostalgic for a Book That Never Existed", date: "Mar 5, 2026", year: "2026", subtitle: "Models don’t know truth, they know tone.", url: "https://sathyaanand.substack.com/p/the-day-an-ai-made-me-nostalgic-for", image: "https://substackcdn.com/image/fetch/$s_!C6LK!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F20616ceb-24d7-44a2-a9a1-0dbf1f2865a4_842x1055.png" },
+      { id: 19, title: "The hidden NotebookLM trick nobody uses", date: "Mar 2, 2026", year: "2026", subtitle: "Stop Generating Boring Slides", url: "https://sathyaanand.substack.com/p/the-hidden-notebooklm-trick-nobody", image: "https://substackcdn.com/image/fetch/$s_!9EJ7!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1c805803-b09b-4a3d-add1-37e011472393_1536x1024.png" },
+      { id: 20, title: "The Enterprise Play Nobody’s Talking About", date: "Mar 1, 2026", year: "2026", subtitle: "Everyone’s obsessed with whose model is smarter.", url: "https://sathyaanand.substack.com/p/the-enterprise-play-nobodys-talking", image: "https://substackcdn.com/image/fetch/$s_!TXS-!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1bf86eeb-2b04-4fac-a166-aba015e1c38f_1536x1024.png" },
+      { id: 21, title: "If You Use AI Every Day. Read This First", date: "Dec 31, 2025", year: "2025", subtitle: "90% of AI tools are junk. This tier list isn’t.", url: "https://sathyaanand.substack.com/p/if-you-use-ai-every-day-read-this", image: "https://substackcdn.com/image/fetch/$s_!-mxn!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2a083473-f165-47c3-b432-d5a5f95c8068_1411x765.png" },
+      { id: 22, title: "🎯 Prompt Wars #9: The Art of Asking AI Better Questions", date: "Dec 17, 2025", year: "2025", subtitle: "How to Ask AI Questions That Taste, Move, and Think Deeply", url: "https://sathyaanand.substack.com/p/prompt-wars-9-the-art-of-asking-ai", image: "https://substackcdn.com/image/fetch/$s_!CNmm!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc67b68c9-f3be-4adf-aeac-94fb2bc9a5f6_832x1248.jpeg" },
+      { id: 23, title: "🎯Prompt Wars #8: Build Prompts That Think, Feel, and Respect Context", date: "Dec 10, 2025", year: "2025", subtitle: "How to get your AI to think, feel, and speak to the world.", url: "https://sathyaanand.substack.com/p/prompt-wars-6-build-prompts-that", image: "https://substackcdn.com/image/fetch/$s_!Aj1l!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F91d5bcda-cb89-4b2b-9437-adce651172fd_832x1248.jpeg" },
+      { id: 24, title: "🎯 Prompt Wars #7: Asking Better Questions: A Journey Through Art, Ideas, and AI", date: "Dec 3, 2025", year: "2025", subtitle: "Techniques for Science, Philosophy, and Creative Thinking", url: "https://sathyaanand.substack.com/p/prompt-wars-7-asking-better-questions", image: "https://substackcdn.com/image/fetch/$s_!HNDT!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0bdf1173-559d-4b8b-956a-f186a44d8c67_832x1248.jpeg" },
+      { id: 25, title: "🎯 Prompt Wars #6: These Prompt Frameworks Turn Average AI Replies Into Gold", date: "Nov 26, 2025", year: "2025", subtitle: "Here’s How to Get It to Show You", url: "https://sathyaanand.substack.com/p/prompt-wars-6-these-prompt-frameworks", image: "https://substackcdn.com/image/fetch/$s_!mim9!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F075fbf6e-beb1-4400-abcc-e6e3e710566b_832x1248.jpeg" },
+      { id: 26, title: "🎯 Prompt Wars #5: Better Prompts = Better AI Output. Here’s How.", date: "Nov 19, 2025", year: "2025", subtitle: "You’re not getting bad AI answers. You’re asking bad AI questions.", url: "https://sathyaanand.substack.com/p/prompt-wars-5-better-prompts-better", image: "https://substackcdn.com/image/fetch/$s_!LS1u!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2c90ba15-44fb-4333-b947-ad2f4cac3a34_832x1248.jpeg" },
+      { id: 27, title: "AI Weekly: AI Agents Are Attacking, Coding & Making TV", date: "Nov 16, 2025", year: "2025", subtitle: "The AI isn’t just a tool in someone’s hands anymore.", url: "https://sathyaanand.substack.com/p/ai-weekly-ai-agents-are-attacking", image: "https://substackcdn.com/image/fetch/$s_!uD1_!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4125a1b7-5fc7-4c72-a28b-0239a9c76efb_784x1168.png" },
+      { id: 28, title: "🎯 Prompt Wars #4: If Your AI Sounds Boring, This Is Why", date: "Nov 12, 2025", year: "2025", subtitle: "Your AI doesn’t know your audience. That’s your job.", url: "https://sathyaanand.substack.com/p/prompt-wars-4-if-your-ai-sounds-boring", image: "https://substackcdn.com/image/fetch/$s_!X1Ih!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F76302892-e109-4359-a720-91abb36c33b6_832x1248.jpeg" },
+      { id: 29, title: "🎯 Prompt Wars #3: Give Your AI a Vibe, Not Just a Job", date: "Nov 5, 2025", year: "2025", subtitle: "Stop giving your AI boring homework. Start giving it creative roles.", url: "https://sathyaanand.substack.com/p/prompt-wars-3-give-your-ai-a-vibe", image: "https://substackcdn.com/image/fetch/$s_!bxUZ!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fba53baf5-16e9-4df2-8f03-f5e5e1c66d08_832x1248.jpeg" },
+      { id: 30, title: "AI Weekly: Creativity Meets Controversy", date: "Nov 2, 2025", year: "2025", subtitle: "New tools, bold rebrands, and lawsuits", url: "https://sathyaanand.substack.com/p/ai-weekly-creativity-meets-controversy", image: "https://substackcdn.com/image/fetch/$s_!6Ndg!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa18e7d22-dadb-4bc9-b7ce-64fe89cfb220_784x1168.jpeg" },
+      { id: 31, title: "🎯 Prompt Wars #2: Be the Boss Your AI Wishes It Had", date: "Oct 29, 2025", year: "2025", subtitle: "The Prompt Sandwich 2.0 - Fix Your AI, Fast", url: "https://sathyaanand.substack.com/p/prompt-wars-2-be-the-boss-your-ai", image: "https://substackcdn.com/image/fetch/$s_!IEc6!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fce0602df-5cb2-4290-b796-59b570a19093_832x1248.jpeg" },
+      { id: 32, title: "🎯 Prompt Wars #1: Turn Your AI Into an Intern That Actually Delivers", date: "Oct 22, 2025", year: "2025", subtitle: "Most people are prompting wrong. Here’s how to fix it (and get 10x better answers).", url: "https://sathyaanand.substack.com/p/prompt-wars-1-turn-your-ai-into-an", image: "https://substackcdn.com/image/fetch/$s_!beMd!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9aa83aab-4886-4170-bc2d-89cdd5bae1fd_832x1248.jpeg" },
+      { id: 33, title: "🚀ASML Bets $1.3B on Mistral AI, Anthropic’s $1.5B Copyright Settlement", date: "Sep 18, 2025", year: "2025", subtitle: "AI & Tech Breakthroughs: September 17, 2025", url: "https://sathyaanand.substack.com/p/asml-bets-13b-on-mistral-ai-anthropics", image: "https://substackcdn.com/image/fetch/$s_!r6RX!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7d0dbffa-0a8e-4908-bfb4-d71152bf7b4f_1536x1024.png" },
+      { id: 34, title: "🤖 Microsoft’s New AI Models, AI in Healthcare, and the $320B Infrastructure Boom", date: "Sep 1, 2025", year: "2025", subtitle: "AI is no longer just about power, it’s about independence.", url: "https://sathyaanand.substack.com/p/microsofts-new-ai-models-ai-in-healthcare", image: "https://substackcdn.com/image/fetch/$s_!uDSC!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9ec68210-4191-4ca1-a79a-f7745453327c_881x551.png" },
+      { id: 35, title: "🤖 Nvidia’s Chip Dominance, Decentralized AI Rises", date: "Aug 28, 2025", year: "2025", subtitle: "AI News & Trends: August 28, 2025", url: "https://sathyaanand.substack.com/p/nvidias-chip-dominance-decentralized", image: "https://substackcdn.com/image/fetch/$s_!_ZH0!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2f7d283c-b3f6-4c8a-9564-37e1c80cfd16_1536x1024.png" },
+      { id: 36, title: "🤝Government AI Deals, Biotech Breakthroughs, and the “Death of Software” Debate", date: "Aug 27, 2025", year: "2025", subtitle: "Too much AI noise?", url: "https://sathyaanand.substack.com/p/government-ai-deals-biotech-breakthroughs", image: "https://substackcdn.com/image/fetch/$s_!828C!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F64b4c140-96a8-4f32-b3dc-361cfad12634_1536x1024.png" },
+      { id: 37, title: "🤯OpenAI’s India Push, Space Station AI, and GPT-5’s Multimodal Leap", date: "Aug 25, 2025", year: "2025", subtitle: "AI News & Trends: August 25, 2025", url: "https://sathyaanand.substack.com/p/openais-india-push-space-station", image: "https://substackcdn.com/image/fetch/$s_!5FaE!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1d4cadbd-7c1f-41f0-9db7-312171292941_1536x1024.png" },
+      { id: 38, title: "🚀Master Excel Smarter, Faster, with AI on Your Side", date: "Aug 23, 2025", year: "2025", subtitle: "Tired of spending hours on Excel formulas? You’re not alone.", url: "https://sathyaanand.substack.com/p/master-excel-smarter-faster-with", image: "https://substackcdn.com/image/fetch/$s_!Z7yq!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F559937d2-830e-4772-81c9-3e2c3c3ef40d_1536x1024.png" },
+      { id: 39, title: "🤖Sovereign AI Rises, Amazon Pushes Back on AI Job Cuts", date: "Aug 22, 2025", year: "2025", subtitle: "AI News & Trends: August 22, 2025", url: "https://sathyaanand.substack.com/p/sovereign-ai-rises-amazon-pushes", image: "https://substackcdn.com/image/fetch/$s_!AS2w!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe59718e5-c729-4403-a18e-22bc3615ebaf_1536x1024.png" },
+      { id: 40, title: "🤖 AI Revolution Accelerates: GPT-5 Imminent, and 1M-Token Coders", date: "Aug 21, 2025", year: "2025", subtitle: "Industry Power Moves", url: "https://sathyaanand.substack.com/p/ai-revolution-accelerates-gpt-5-imminent", image: "https://substackcdn.com/image/fetch/$s_!qTut!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe45fc2ec-f2ba-4c70-82c0-50d2500e645c_1536x1024.png" },
+      { id: 41, title: "🚀AI Updates - The AI agent race is officially global", date: "Aug 20, 2025", year: "2025", subtitle: "the most important developments you should know", url: "https://sathyaanand.substack.com/p/ai-updates-the-ai-agent-race-is-officially", image: "https://substackcdn.com/image/fetch/$s_!Eazc!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Faa01d1d3-4683-4713-a6f3-130dc32e952a_1024x1536.png" },
+      { id: 42, title: "🚀The $500M bet that reveals AI’s next battleground", date: "Aug 19, 2025", year: "2025", subtitle: "🌐 5G & AI Integration: Deutsche Telekom’s Network Optimization", url: "https://sathyaanand.substack.com/p/the-500m-bet-that-reveals-ais-next", image: "https://substackcdn.com/image/fetch/$s_!5Z3d!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fef7a6ae2-2591-4c76-9f65-967e7b059453_1024x1536.png" },
+      { id: 43, title: "Artificial Intelligence Daily Brief: Key Developments", date: "Aug 18, 2025", year: "2025", subtitle: "Guide to What’s Shaping the Future, August 18,2025", url: "https://sathyaanand.substack.com/p/artificial-intelligence-daily-brief", image: "https://substackcdn.com/image/fetch/$s_!sJGW!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6e194fb6-3e5b-4813-8169-1c88a922f950_1536x1024.png" },
+      { id: 44, title: "🚀AI Updates - Critical Developments & Ethical Debates", date: "Aug 14, 2025", year: "2025", subtitle: "If you think AI is just a productivity boost, you’re already behind.", url: "https://sathyaanand.substack.com/p/ai-updates-critical-developments", image: "https://substackcdn.com/image/fetch/$s_!WHXj!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F02a1eaa8-b2ae-4130-a069-5396325c4e20_576x384.png" },
+      { id: 45, title: "🚨Security Alerts, China’s Open-Source Surge & Perplexity’s $34B Chrome Bid", date: "Aug 13, 2025", year: "2025", subtitle: "Your quick pulse on the latest Artificial Intelligence trends shaping the future", url: "https://sathyaanand.substack.com/p/security-alerts-chinas-open-source", image: "https://substackcdn.com/image/fetch/$s_!8rAr!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2619a1f0-dd41-4319-8dbf-037bd963d76d_1536x1024.png" },
+      { id: 46, title: "The Breakthroughs, Battles, and Big Questions", date: "Aug 12, 2025", year: "2025", subtitle: "AI News & Market Trends – August 12, 2025", url: "https://sathyaanand.substack.com/p/the-breakthroughs-battles-and-big", image: "https://substackcdn.com/image/fetch/$s_!f33u!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F17627ff6-4e54-4abf-97f7-cda089695911_1024x1536.png" },
+      { id: 47, title: "🚀AI This Week: The Good, The Scary, and The Game-Changing", date: "Aug 11, 2025", year: "2025", subtitle: "Your daily snapshot of what’s shaping the AI world.", url: "https://sathyaanand.substack.com/p/ai-this-week-the-good-the-scary-and", image: "https://substackcdn.com/image/fetch/$s_!6t4_!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F12dd8350-9888-43f2-8d97-3487d71abe7e_1536x864.jpeg" },
+      { id: 48, title: "The Only ChatGPT Prompt You’ll Ever Need", date: "Aug 10, 2025", year: "2025", subtitle: "The #1 reason most ChatGPT prompts fail?", url: "https://sathyaanand.substack.com/p/the-only-chatgpt-prompt-youll-ever", image: "https://substackcdn.com/image/fetch/$s_!jlSA!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3f5e12f5-dc67-4f4a-a52b-dbbc65fa5bd0_1346x912.png" },
+      { id: 49, title: "💥What GPT-5 Really Changes", date: "Aug 9, 2025", year: "2025", subtitle: "(and What It Still Gets Wrong)", url: "https://sathyaanand.substack.com/p/what-gpt-5-really-changes", image: "https://substackcdn.com/image/fetch/$s_!TqGC!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F945464ba-3ca3-4d68-a52a-c71012ed7be1_1024x1024.png" },
+      { id: 50, title: "🧠AI’s Tipping Point: 7 Developments Reshaping Our World", date: "Aug 8, 2025", year: "2025", subtitle: "AI Update: What Happened in the Last 24 Hours", url: "https://sathyaanand.substack.com/p/ais-tipping-point-7-developments", image: "https://substackcdn.com/image/fetch/$s_!hOdM!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd307ba51-cd2b-4123-b3ea-60fc830b0ac9_1536x1024.png" },
+      { id: 51, title: "GPT-5 Shockwaves, $1B for AI Education & Claude Beats Hackers", date: "Aug 7, 2025", year: "2025", subtitle: "AI is the electricity of the digital world", url: "https://sathyaanand.substack.com/p/gpt-5-shockwaves-1b-for-ai-education", image: "https://substackcdn.com/image/fetch/$s_!Ch9g!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff6663157-b9a2-45e4-8669-dcafc4553f29_1024x1536.png" },
+      { id: 52, title: "🚨SEC Launches AI Task Force, China’s “AI+” Push Goes National", date: "Aug 5, 2025", year: "2025", subtitle: "NVIDIA Hits Historic $4 Trillion Valuation", url: "https://sathyaanand.substack.com/p/sec-launches-ai-task-force-chinas", image: "https://substackcdn.com/image/fetch/$s_!oTLJ!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Faef4eed3-2fcf-4bae-af54-0caab68e8724_1024x1536.png" },
+      { id: 53, title: "🚀 AI Revolution Update: $110B Super-AI, Robot Brains & Media Meltdown", date: "Aug 4, 2025", year: "2025", subtitle: "AI Update Summary | Curated for Founders, Marketers & Technologists", url: "https://sathyaanand.substack.com/p/ai-revolution-update-110b-super-ai", image: "https://substackcdn.com/image/fetch/$s_!C_sG!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fbd5357fa-96ee-4724-988d-34c92b9171ac_1312x736.jpeg" },
+      { id: 54, title: "Big Tech’s $4T Boom, Meta’s $72B Bet & AI Doctors", date: "Aug 1, 2025", year: "2025", subtitle: "AI content curation trends explode on social media", url: "https://sathyaanand.substack.com/p/big-techs-4t-boom-metas-72b-bet-and", image: "https://substackcdn.com/image/fetch/$s_!qIk8!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6c1b6d0f-ed4b-4b74-b5d5-771d35a5ed03_1312x736.jpeg" },
+      { id: 55, title: "Meta’s $72B Bet, China’s Free AI Agent & “Small AI” Revolution", date: "Jul 31, 2025", year: "2025", subtitle: "10 AI signals you can’t ignore this week", url: "https://sathyaanand.substack.com/p/metas-72b-bet-chinas-free-ai-agent", image: "https://substackcdn.com/image/fetch/$s_!NmEn!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7346e5c8-7bc2-47d6-9e39-accfb2bea9d3_1312x736.jpeg" },
+      { id: 56, title: "🚀 AI Daily Digest: $100M US Research Push, AI Vaccine Breakthrough & China’s Tech Showcase", date: "Jul 30, 2025", year: "2025", subtitle: "The Global AI Race Just Kicked Up a Gear", url: "https://sathyaanand.substack.com/p/ai-daily-digest-100m-us-research", image: "https://substackcdn.com/image/fetch/$s_!I_88!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe9635d0f-3bb0-47f9-9253-f7e6c425ef57_1180x658.png" },
+      { id: 57, title: "🚀 AI News Simplified : Medical Mistakes, Quantum Leaps & Robot Skin", date: "Jul 29, 2025", year: "2025", subtitle: "AI Just Leveled Up Again", url: "https://sathyaanand.substack.com/p/ai-news-simplified-medical-mistakes", image: "https://substackcdn.com/image/fetch/$s_!RlJn!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc360c17c-aa4b-484d-b3f1-6bea0212025d_1312x736.jpeg" },
+      { id: 58, title: "🚀 AI Power Plays: China’s Global Gambit, US Deregulation & The Humanoid Robot Takeover", date: "Jul 28, 2025", year: "2025", subtitle: "Latest Trends & Global Shifts (July 28, 2025)", url: "https://sathyaanand.substack.com/p/ai-power-plays-chinas-global-gambit", image: "https://substackcdn.com/image/fetch/$s_!wGmK!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fbc7d6848-6aea-4ddf-8095-5ba3db6bc01e_1292x652.png" },
+      { id: 59, title: "🧠 AI Pulse: Global Moves, Power Plays & Breakthroughs", date: "Jul 26, 2025", year: "2025", subtitle: "GPT-5 Countdown & Meta’s $10M Talent War", url: "https://sathyaanand.substack.com/p/ai-pulse-global-moves-power-plays", image: "https://substackcdn.com/image/fetch/$s_!7l_y!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7d072ef4-bf86-4681-b0bf-c0d13a447d41_692x826.png" },
+      { id: 60, title: "🚨 AI Shake-Up: Trump’s New AI Plan, Yahoo’s Mandate & North Korea’s AI Gambit", date: "Jul 24, 2025", year: "2025", subtitle: "Here’s what you need to know.", url: "https://sathyaanand.substack.com/p/ai-shake-up-trumps-new-ai-plan-yahoos", image: "https://substackcdn.com/image/fetch/$s_!XjfL!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fcbe5c1b9-40a2-40cd-a51a-fbd7f4377ee2_1312x736.png" },
+      { id: 61, title: "🚀Teens Choose Bots Over Humans & Alibaba’s New Coding Beast", date: "Jul 23, 2025", year: "2025", subtitle: "AI Is Reshaping the World", url: "https://sathyaanand.substack.com/p/teens-choose-bots-over-humans-and", image: "https://substackcdn.com/image/fetch/$s_!FfRB!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F07e588e6-ac7d-4c2e-923d-b462a4f08704_1312x736.png" },
+      { id: 62, title: "🏆 AI’s Brainy Breakthroughs", date: "Jul 22, 2025", year: "2025", subtitle: "AI isn’t slowing down.", url: "https://sathyaanand.substack.com/p/ais-brainy-breakthroughs", image: "https://substackcdn.com/image/fetch/$s_!fIYl!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc058a4d0-240b-4dce-aecd-3868bdad3934_764x882.png" },
+      { id: 63, title: "🚀 AI Is Moving Fast:Here’s What Just Happened", date: "Jul 21, 2025", year: "2025", subtitle: "AI Hits Math Olympiads, 93% of Firms Bet on AI Agents & Ukraine Deploys AI Defense", url: "https://sathyaanand.substack.com/p/ai-is-moving-fastheres-what-just", image: "https://substackcdn.com/image/fetch/$s_!JUeN!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5802e7ea-7727-4df1-adb2-54089852859d_1312x736.jpeg" },
+      { id: 64, title: "🚀Amazon’s New AI Agents & Google’s Cyber AI", date: "Jul 17, 2025", year: "2025", subtitle: "$92B in U.S. funding, a 16-year-old founder, and China’s bold AI leap.", url: "https://sathyaanand.substack.com/p/amazons-new-ai-agents-and-googles", image: "https://substackcdn.com/image/fetch/$s_!cvGE!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1a6eaab8-caed-456a-9c2c-3d40e5714749_1312x736.png" },
+      { id: 65, title: "$90B AI Megaplan Revealed in the U.S. 💰⚡", date: "Jul 16, 2025", year: "2025", subtitle: "Germany joins the race, China launches a new agent, and MIT cracks cell behavior with AI.", url: "https://sathyaanand.substack.com/p/90b-ai-megaplan-revealed-in-the-us", image: "https://substackcdn.com/image/fetch/$s_!IC6X!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F92b50343-d1ef-43d1-841a-9a2d433b604c_1312x736.png" },
+      { id: 66, title: "🚨 AI Arms Race Heats Up: $800M Gov Contracts, Apple’s $6B Bet & New U.S. Law Shakes Industry", date: "Jul 15, 2025", year: "2025", subtitle: "Big money. Big moves. Big breakthroughs.", url: "https://sathyaanand.substack.com/p/ai-arms-race-heats-up-800m-gov-contracts", image: "https://substackcdn.com/image/fetch/$s_!V_N1!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc8abc41e-6cdd-48b4-b3fc-282607c14006_1312x736.png" },
+      { id: 67, title: "AI News Flash: EU Drops the Hammer, Amazon Doubles Down", date: "Jul 11, 2025", year: "2025", subtitle: "Why AI is Slowing Some Devs", url: "https://sathyaanand.substack.com/p/ai-news-flash-eu-drops-the-hammer", image: "https://substackcdn.com/image/fetch/$s_!TcA-!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Faa9e065c-a953-419f-a906-8b56415f2bac_1312x736.png" },
+      { id: 68, title: "AI Is Predicting Your Decisions (And Promotions)", date: "Jul 10, 2025", year: "2025", subtitle: "AI Updates happened in last 24 hours", url: "https://sathyaanand.substack.com/p/ai-is-predicting-your-decisions-and", image: "https://substackcdn.com/image/fetch/$s_!oh8w!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5cf21731-5fa8-4c22-95cb-4a7639330255_1312x736.png" },
+      { id: 69, title: "AI News Flash: IBM’s New Chips, Meta’s Big Hire & AI’s Dark Side", date: "Jul 9, 2025", year: "2025", subtitle: "AI Chips, Talent Wars & 3D Breakthroughs", url: "https://sathyaanand.substack.com/p/ai-news-flash-ibms-new-chips-metas", image: "https://substackcdn.com/image/fetch/$s_!B7wb!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc7214b42-388e-457c-b058-571b0c81d26c_1312x736.png" },
+      { id: 70, title: "AI This Week: AGI Arms Race, Legal Drama & MrBeast’s Oopsie", date: "Jun 28, 2025", year: "2025", subtitle: "Meta’s poaching OpenAI researchers, Google’s stuffing AI into your phone, and MrBeast just got caught, here’s what actually matters in AI this week.", url: "https://sathyaanand.substack.com/p/ai-this-week-agi-arms-race-legal", image: "https://substackcdn.com/image/fetch/$s_!vW9g!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F52edf5cc-cc49-4397-a5ca-3d425d56bdc2_1024x768.bin" },
+      { id: 71, title: "AI Weekly Roundup : Top 8 AI Developments This Week", date: "Jun 21, 2025", year: "2025", subtitle: "The 8 Biggest Breakthroughs You Need to Know", url: "https://sathyaanand.substack.com/p/ai-weekly-roundup-top-8-ai-developments", image: "https://substackcdn.com/image/fetch/$s_!-B9W!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2cd7a1f9-2f9f-4008-aa71-6671c152b61a_606x606.jpeg" },
+      { id: 72, title: "AI Won’t Replace Engineers", date: "Jun 19, 2025", year: "2025", subtitle: "But Engineers Using AI Will Replace Those Who Don’t", url: "https://sathyaanand.substack.com/p/ai-wont-replace-engineers", image: "https://substackcdn.com/image/fetch/$s_!4OX3!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fed4bb544-cfda-451a-9131-b8a09864cf4d_1024x1024.png" },
+      { id: 73, title: "Mastering ChatGPT: The Art of Precision Prompting", date: "Jun 14, 2025", year: "2025", subtitle: "How to unlock ChatGPT’s full power", url: "https://sathyaanand.substack.com/p/mastering-chatgpt-the-art-of-precision", image: "" },
+      { id: 74, title: "12 Game-Changing AI Tools That Will Transform Your Creative Workflow in 2025", date: "May 29, 2025", year: "2025", subtitle: "The AI revolution isn’t coming, it’s already here.", url: "https://sathyaanand.substack.com/p/12-game-changing-ai-tools-that-will", image: "https://substackcdn.com/image/fetch/$s_!r-Sl!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa26eafff-6f43-44cd-ae3c-dd597b2fa68d_941x721.png" },
+      { id: 75, title: "Google I/O 2025: The 10 AI Breakthroughs That Change Everything", date: "May 23, 2025", year: "2025", subtitle: "Google just redefined the future of AI—not with incremental updates, but with quantum leaps in real-world usability.", url: "https://sathyaanand.substack.com/p/google-io-2025-the-10-ai-breakthroughs", image: "https://substackcdn.com/image/fetch/$s_!w3S6!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9fb451a9-222d-480b-bc13-14140d6524bd_680x383.jpeg" },
+      { id: 76, title: "The Ultimate AI Prompting & Agent Guide", date: "May 17, 2025", year: "2025", subtitle: "Transform Your Workflow with Advanced AI Capabilities and Expert Techniques", url: "https://sathyaanand.substack.com/p/the-ultimate-ai-prompting-and-agent", image: "https://substackcdn.com/image/fetch/$s_!XWDG!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F11323ed9-5f5e-42e9-9f2b-6ffc3cecd17d_1231x674.png" },
+      { id: 77, title: "10 Hidden ChatGPT GPTs That Will Save You 20+ Hours a Week", date: "May 14, 2025", year: "2025", subtitle: "Discover Secret Capabilities That Top Users Don’t Want You to Know About", url: "https://sathyaanand.substack.com/p/10-hidden-chatgpt-gpts-that-will", image: "https://substackcdn.com/image/fetch/$s_!Jjvn!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6f8dfddc-b36f-41dd-bcf6-f84bb95d62d1_1220x674.png" },
+      { id: 78, title: "AI News Flash: The 8 Biggest Stories Reshaping Tech Right Now", date: "May 10, 2025", year: "2025", subtitle: "The AI revolution is accelerating—OpenAI just made its biggest acquisition ever, Apple is about to redefine mobile AI, and the UAE is betting big on an AI-native generation.", url: "https://sathyaanand.substack.com/p/ai-news-flash-the-8-biggest-stories", image: "https://substackcdn.com/image/fetch/$s_!tSSo!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1bb9801e-b4fa-49db-97d7-5bc4a060be0a_1024x1536.png" },
+      { id: 79, title: "The Ultimate AI Learning Roadmap", date: "May 7, 2025", year: "2025", subtitle: "10 Courses to Future-Proof Your Career", url: "https://sathyaanand.substack.com/p/the-ultimate-ai-learning-roadmap", image: "https://substackcdn.com/image/fetch/$s_!cfv3!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc9a17365-3d9e-4bf6-b351-777fa6693918_2387x981.png" },
+      { id: 80, title: "AI Mega-Update: Meta’s LlamaCon Bombshell, OpenAI’s GPT-4o Fix, & Grok 3.5’s Imminent Launch", date: "May 1, 2025", year: "2025", subtitle: "Meta’s LlamaCon 2025: The Biggest Announcements", url: "https://sathyaanand.substack.com/p/ai-mega-update-metas-llamacon-bombshell", image: "https://substackcdn.com/image/fetch/$s_!-y-4!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F263d43dc-9b72-4d6f-8deb-f72cca71a370_1014x491.png" },
+      { id: 81, title: "The Product Manager’s AI Power Play", date: "Apr 29, 2025", year: "2025", subtitle: "10 Prompt Techniques to Save 20 Hours/Week", url: "https://sathyaanand.substack.com/p/the-product-managers-ai-power-play", image: "https://substackcdn.com/image/fetch/$s_!_CaL!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fafd7bae2-19f5-45ca-b9fb-def75c2be5e0_1024x766.jpeg" },
+      { id: 82, title: "AI Breakthroughs Roundup: The 8 Biggest Releases You Need to Know", date: "Apr 27, 2025", year: "2025", subtitle: "Lighting Up Tech: The Biggest AI Releases of the Year", url: "https://sathyaanand.substack.com/p/ai-breakthroughs-roundup-the-8-biggest", image: "https://substackcdn.com/image/fetch/$s_!9G70!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fcec5e1ff-b984-4866-84c4-955f82f64596_1024x1024.jpeg" },
+      { id: 83, title: "The ChatGPT Consistency Blueprint: 6 Prompts to Build Unstoppable Daily Systems", date: "Apr 23, 2025", year: "2025", subtitle: "Consistency is Key: How to Create a Daily System That Drives Lasting Results", url: "https://sathyaanand.substack.com/p/the-chatgpt-consistency-blueprint", image: "https://substackcdn.com/image/fetch/$s_!vzyQ!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1578b4ac-4fbf-4887-b120-a7483a2fb95a_1536x1024.png" },
+      { id: 84, title: "OpenAI’s GPT-4.1: The Hidden Upgrade Nobody’s Talking About", date: "Apr 19, 2025", year: "2025", subtitle: "Why GPT-4.1’s Long-Context and Coding Upgrades Matter More Than You Think", url: "https://sathyaanand.substack.com/p/openais-gpt-41-the-hidden-upgrade", image: "https://substackcdn.com/image/fetch/$s_!DRzz!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F11ec4ad6-e35d-4f04-9122-74b85b252dfa_680x401.jpeg" },
+      { id: 85, title: "NotebookLM: Your Personal AI Research Assistant (And Why It’s a Game-Changer)", date: "Apr 18, 2025", year: "2025", subtitle: "Hands-On Guide to Crafting a RAG System with NotebookLM", url: "https://sathyaanand.substack.com/p/notebooklm-your-personal-ai-research", image: "https://substackcdn.com/image/fetch/$s_!JXlB!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F960ca0a8-53aa-4a06-aedc-0b3993fe98ff_700x311.png" },
+      { id: 86, title: "Behind the Scenes: How Top Tech Companies Train Their AI Models", date: "Apr 16, 2025", year: "2025", subtitle: "Behind every AI chatbot, image generator, or coding assistant lies an immense engineering effort—one that most users never see.", url: "https://sathyaanand.substack.com/p/behind-the-scenes-how-top-tech-companies", image: "https://substackcdn.com/image/fetch/$s_!xAmA!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Feae589ec-4348-425f-ba02-43f00d620191_1024x1536.png" },
+      { id: 87, title: "The Future of Creativity & Productivity: How Canva, Google, and Midjourney Are Redefining Work", date: "Apr 13, 2025", year: "2025", subtitle: "The AI Tools Changing How We Create", url: "https://sathyaanand.substack.com/p/the-future-of-creativity-and-productivity", image: "https://substackcdn.com/image/fetch/$s_!ZBya!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F79fb458c-e2a9-4026-99b4-2ed3492b5991_1131x624.png" },
+      { id: 88, title: "The Hidden Tools That Separate “10x Developers” From Everyone Else", date: "Apr 4, 2025", year: "2025", subtitle: "Every developer wants to level up their skills.", url: "https://sathyaanand.substack.com/p/the-hidden-tools-that-separate-10x", image: "https://substackcdn.com/image/fetch/$s_!ek-o!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F97c90456-a74f-44f6-badc-6b1c070cc33b_1536x1024.png" },
+      { id: 89, title: "AI for Creators", date: "Jan 20, 2025", year: "2025", subtitle: "AI for Creators: How Artificial Intelligence is Revolutionizing the Creative Industry", url: "https://sathyaanand.substack.com/p/ai-for-creators", image: "https://substackcdn.com/image/fetch/$s_!UGvq!,w_800,h_450,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb4f93d30-5646-4b74-a48c-b0b68cde0f2c_1024x1024.jpeg" }
+    ];
+
+    function classifyTopic(item) {
+      const text = (item.title + " " + item.subtitle).toLowerCase();
+      if (text.includes("prompt wars")) return "Prompt Wars";
+      if (
+        text.includes("agent") ||
+        text.includes("cybersecurity") ||
+        text.includes("encrypted") ||
+        text.includes("api keys") ||
+        text.includes("full access") ||
+        text.includes("minis") ||
+        text.includes("work for 24 hours") ||
+        text.includes("picks its own skill")
+      ) {
+        return "AI Agents & Security";
+      }
+      if (
+        text.includes("news") ||
+        text.includes("weekly") ||
+        text.includes("daily") ||
+        text.includes("updates") ||
+        text.includes("update") ||
+        text.includes("roundup") ||
+        text.includes("pulse") ||
+        text.includes("this week") ||
+        text.includes("shake-up") ||
+        text.includes("arms race") ||
+        text.includes("megaplan") ||
+        text.includes("bets $") ||
+        text.includes("bet") ||
+        text.includes("nvidia") ||
+        text.includes("sovereign ai") ||
+        text.includes("government ai") ||
+        text.includes("india push") ||
+        text.includes("tpu in orbit") ||
+        text.includes("gpt-5") ||
+        text.includes("breakthroughs") ||
+        text.includes("power plays") ||
+        text.includes("security alerts") ||
+        text.includes("sec launches") ||
+        text.includes("tipping point") ||
+        text.includes("teens choose") ||
+        text.includes("moving fast") ||
+        text.includes("predicting your decisions") ||
+        text.includes("google i/o")
+      ) {
+        return "AI News & Briefs";
+      }
+      return "Tools & Guides";
+    }
+
+    const ENRICHED_ARTICLES = ARTICLES.map(a => ({ ...a, topic: classifyTopic(a) }));
+
+    const state = {
+      search: "",
+      year: "all",
+      topic: "All",
+      sort: "newest",
+      theme: "modern",
+      exportScope: "all"
+    };
+
+    const gridEl = document.getElementById("articles-grid");
+    const emptyEl = document.getElementById("empty-state");
+    const showingCountEl = document.getElementById("showing-count");
+    const resetFiltersBtn = document.getElementById("reset-filters-btn");
+    const searchInput = document.getElementById("search-input");
+    const sortSelect = document.getElementById("sort-select");
+    const codeModal = document.getElementById("code-modal");
+    const embedCodePreview = document.getElementById("embed-code-preview");
+    const filteredScopeLabel = document.getElementById("filtered-scope-label");
+    const toastEl = document.getElementById("toast");
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getFilteredArticles() {
+      const q = state.search.trim().toLowerCase();
+      let list = ENRICHED_ARTICLES.filter(item => {
+        if (state.year !== "all" && item.year !== state.year) return false;
+        if (state.topic !== "All" && item.topic !== state.topic) return false;
+        if (q) {
+          const hay = (item.title + " " + item.subtitle + " " + item.date + " " + item.topic).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (state.sort === "oldest") {
+        list = [...list].reverse();
+      }
+      return list;
+    }
+
+    function renderGrid() {
+      const items = getFilteredArticles();
+      showingCountEl.textContent = `Showing ${items.length} of ${ENRICHED_ARTICLES.length} articles`;
+      filteredScopeLabel.textContent = `Currently filtered (${items.length})`;
+
+      const isFiltered = state.search.trim() !== "" || state.year !== "all" || state.topic !== "All";
+      resetFiltersBtn.classList.toggle("hidden", !isFiltered);
+
+      if (items.length === 0) {
+        gridEl.innerHTML = "";
+        emptyEl.classList.remove("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      gridEl.innerHTML = items.map(item => {
+        const coverHtml = item.image
+          ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="article-cover-wrap" tabindex="-1">
+              <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" data-fallback-title="${escapeHtml(item.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="article-cover-img" />
+            </a>`
+          : `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="article-cover-wrap" tabindex="-1">
+              <div class="article-cover-fallback">
+                <span class="text-[10px] uppercase tracking-widest opacity-75 font-semibold mb-1">Sathya Anand · Substack</span>
+                <span class="text-xs font-bold leading-snug line-clamp-2 max-w-[90%]">${escapeHtml(item.title)}</span>
+              </div>
+            </a>`;
+        return `
+        <article class="article-box overflow-hidden flex flex-col">
+          ${coverHtml}
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="article-tag inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded-md">
+                  ${escapeHtml(item.topic)}
+                </span>
+                <time class="text-xs font-medium text-slate-500 whitespace-nowrap">${escapeHtml(item.date)}</time>
+              </div>
+              <h2 class="text-base sm:text-[17px] font-bold leading-snug mb-2">
+                <a
+                  href="${escapeHtml(item.url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="article-title transition-colors"
+                >${escapeHtml(item.title)}</a>
+              </h2>
+              <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">
+                ${escapeHtml(item.subtitle)}
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-medium text-slate-400">#${item.id}</span>
+              <a
+                href="${escapeHtml(item.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="article-read-link inline-flex items-center gap-1 text-xs font-semibold hover:underline"
+              >
+                Read on Substack <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+      }).join("");
+
+      gridEl.querySelectorAll("img.article-cover-img").forEach(img => {
+        img.addEventListener("error", () => {
+          const title = img.getAttribute("data-fallback-title") || "";
+          const wrap = img.parentElement;
+          if (!wrap) return;
+          wrap.innerHTML = `<div class="article-cover-fallback">
+            <span class="text-[10px] uppercase tracking-widest opacity-75 font-semibold mb-1">Sathya Anand · Substack</span>
+            <span class="text-xs font-bold leading-snug line-clamp-2 max-w-[90%]">${escapeHtml(title)}</span>
+          </div>`;
+        }, { once: true });
+      });
+    }
+
+    function buildEmbedSnippet(items, theme) {
+      const isEditorial = theme === "editorial";
+      const css = isEditorial
+        ? `<style>
+.sa-substack-section { max-width: 1200px; margin: 0 auto; padding: 24px 16px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1c1b18; }
+.sa-substack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+.sa-substack-card { display: flex; flex-direction: column; overflow: hidden; background: #faf7f0; border: 1.5px solid #1c1b18; border-radius: 4px; box-shadow: 3px 3px 0 #1c1b18; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.sa-substack-card:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #1c1b18; }
+.sa-substack-cover { display: block; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; background: #e7e2d5; border-bottom: 1.5px solid #1c1b18; }
+.sa-substack-cover img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(25%) contrast(1.04); transition: transform 0.35s ease, filter 0.3s ease; }
+.sa-substack-card:hover .sa-substack-cover img { transform: scale(1.04); filter: grayscale(0%) contrast(1); }
+.sa-substack-fallback { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; text-align: center; background: linear-gradient(135deg, #292524 0%, #1c1b18 100%); color: #faf7f0; font-size: 13px; font-weight: 700; text-decoration: none; }
+.sa-substack-body { display: flex; flex-direction: column; justify-content: space-between; flex: 1; padding: 18px 20px 20px; }
+.sa-substack-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12px; color: #57534e; }
+.sa-substack-tag { background: #1c1b18; color: #faf7f0; padding: 2px 8px; border-radius: 2px; font-size: 11px; font-weight: 600; }
+.sa-substack-title { margin: 0 0 8px; font-family: Georgia, "Times New Roman", serif; font-size: 18px; line-height: 1.35; font-weight: 700; }
+.sa-substack-title a { color: #1c1b18; text-decoration: none; }
+.sa-substack-title a:hover { text-decoration: underline; }
+.sa-substack-sub { margin: 0 0 16px; font-size: 14px; line-height: 1.5; color: #44403c; }
+.sa-substack-link { font-size: 13px; font-weight: 700; color: #1c1b18; text-decoration: none; border-top: 1px solid #d6d3d1; padding-top: 12px; display: inline-block; }
+.sa-substack-link:hover { text-decoration: underline; }
+</style>`
+        : `<style>
+.sa-substack-section { max-width: 1200px; margin: 0 auto; padding: 24px 16px; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; }
+.sa-substack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+.sa-substack-card { display: flex; flex-direction: column; overflow: hidden; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+.sa-substack-card:hover { transform: translateY(-2px); border-color: #ff6719; box-shadow: 0 10px 24px -12px rgba(255, 103, 25, 0.25); }
+.sa-substack-cover { display: block; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; background: #e2e8f0; border-bottom: 1px solid #e2e8f0; }
+.sa-substack-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+.sa-substack-card:hover .sa-substack-cover img { transform: scale(1.04); }
+.sa-substack-fallback { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; text-align: center; background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #9a3412 100%); color: #f8fafc; font-size: 13px; font-weight: 700; text-decoration: none; }
+.sa-substack-body { display: flex; flex-direction: column; justify-content: space-between; flex: 1; padding: 18px 20px 20px; }
+.sa-substack-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12px; color: #64748b; }
+.sa-substack-tag { background: #fff7ed; color: #c2410c; border: 1px solid #ffedd5; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+.sa-substack-title { margin: 0 0 8px; font-size: 17px; line-height: 1.35; font-weight: 700; }
+.sa-substack-title a { color: #0f172a; text-decoration: none; }
+.sa-substack-title a:hover { color: #ea580c; }
+.sa-substack-sub { margin: 0 0 16px; font-size: 14px; line-height: 1.5; color: #475569; }
+.sa-substack-link { font-size: 13px; font-weight: 600; color: #ea580c; text-decoration: none; border-top: 1px solid #f1f5f9; padding-top: 12px; display: inline-block; }
+.sa-substack-link:hover { text-decoration: underline; }
+</style>`;
+
+      const cardsHtml = items.map(item => {
+        const coverMarkup = item.image
+          ? `      <a class="sa-substack-cover" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" /></a>`
+          : `      <a class="sa-substack-cover" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"><div class="sa-substack-fallback">${escapeHtml(item.title)}</div></a>`;
+        return `    <article class="sa-substack-card">
+${coverMarkup}
+      <div class="sa-substack-body">
+        <div>
+          <div class="sa-substack-meta">
+            <span class="sa-substack-tag">${escapeHtml(item.topic)}</span>
+            <time>${escapeHtml(item.date)}</time>
+          </div>
+          <h3 class="sa-substack-title"><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a></h3>
+          <p class="sa-substack-sub">${escapeHtml(item.subtitle)}</p>
+        </div>
+        <a class="sa-substack-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Read on Substack &nearr;</a>
+      </div>
+    </article>`;
+      }).join("\n");
+
+      return `${css}
+<section class="sa-substack-section" aria-label="Sathya Anand Substack Articles">
+  <div class="sa-substack-grid">
+${cardsHtml}
+  </div>
+</section>`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("opacity-0", "translate-y-2");
+      toastEl.classList.add("opacity-100", "translate-y-0");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add("opacity-0", "translate-y-2");
+        toastEl.classList.remove("opacity-100", "translate-y-0");
+      }, 2400);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast(successMsg),
+          () => fallbackCopy(text, successMsg)
+        );
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("Select and copy the code from the preview box.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function updateModalCode() {
+      const list = state.exportScope === "filtered" ? getFilteredArticles() : ENRICHED_ARTICLES;
+      embedCodePreview.textContent = buildEmbedSnippet(list, state.theme);
+    }
+
+    function setTheme(theme) {
+      state.theme = theme;
+      document.body.setAttribute("data-theme", theme);
+      const modernBtn = document.getElementById("theme-modern-btn");
+      const editorialBtn = document.getElementById("theme-editorial-btn");
+      if (theme === "modern") {
+        modernBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm transition";
+        editorialBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition";
+      } else {
+        editorialBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-md bg-slate-900 text-white shadow-sm transition";
+        modernBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition";
+      }
+      if (!codeModal.classList.contains("hidden")) {
+        updateModalCode();
+      }
+    }
+
+    function resetFilters() {
+      state.search = "";
+      state.year = "all";
+      state.topic = "All";
+      state.sort = "newest";
+      searchInput.value = "";
+      sortSelect.value = "newest";
+      updateFilterButtons();
+      renderGrid();
+    }
+
+    function updateFilterButtons() {
+      document.querySelectorAll(".year-btn").forEach(btn => {
+        const active = btn.dataset.year === state.year;
+        btn.className = active
+          ? "year-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white transition"
+          : "year-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:bg-white transition";
+      });
+      document.querySelectorAll(".topic-btn").forEach(btn => {
+        const active = btn.dataset.topic === state.topic;
+        btn.className = active
+          ? "topic-btn px-2.5 py-1 text-xs font-semibold rounded-full bg-orange-600 text-white transition"
+          : "topic-btn px-2.5 py-1 text-xs font-medium rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+      });
+    }
+
+    // Event Listeners
+    searchInput.addEventListener("input", e => {
+      state.search = e.target.value;
+      renderGrid();
+    });
+
+    sortSelect.addEventListener("change", e => {
+      state.sort = e.target.value;
+      renderGrid();
+    });
+
+    document.querySelectorAll(".year-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.year = btn.dataset.year;
+        updateFilterButtons();
+        renderGrid();
+      });
+    });
+
+    document.querySelectorAll(".topic-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.topic = btn.dataset.topic;
+        updateFilterButtons();
+        renderGrid();
+      });
+    });
+
+    document.getElementById("theme-modern-btn").addEventListener("click", () => setTheme("modern"));
+    document.getElementById("theme-editorial-btn").addEventListener("click", () => setTheme("editorial"));
+    resetFiltersBtn.addEventListener("click", resetFilters);
+    document.getElementById("empty-reset-btn").addEventListener("click", resetFilters);
+
+    document.getElementById("copy-embed-btn").addEventListener("click", () => {
+      const snippet = buildEmbedSnippet(ENRICHED_ARTICLES, state.theme);
+      copyText(snippet, `Copied HTML for all ${ENRICHED_ARTICLES.length} articles (${state.theme} theme)!`);
+    });
+
+    document.getElementById("view-code-btn").addEventListener("click", () => {
+      updateModalCode();
+      codeModal.classList.remove("hidden");
+    });
+
+    document.getElementById("close-modal-btn").addEventListener("click", () => {
+      codeModal.classList.add("hidden");
+    });
+
+    codeModal.addEventListener("click", e => {
+      if (e.target === codeModal) codeModal.classList.add("hidden");
+    });
+
+    document.querySelectorAll('input[name="export-scope"]').forEach(radio => {
+      radio.addEventListener("change", e => {
+        state.exportScope = e.target.value;
+        updateModalCode();
+      });
+    });
+
+    document.getElementById("modal-copy-btn").addEventListener("click", () => {
+      copyText(embedCodePreview.textContent, "Embed snippet copied to clipboard!");
+    });
+
+    document.getElementById("modal-download-btn").addEventListener("click", () => {
+      const html = embedCodePreview.textContent;
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sathyaanand-substack-boxes-${state.theme}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded HTML snippet!");
+    });
+
+    // Initial render
+    renderGrid();
+  </script>
+</body>
+</html>

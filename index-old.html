@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sathya Anand | MDM Specialist</title>
+  <meta name="description" content="Sathya Anand, MDM Specialist at Mastech Infotrellis. Links, contact and community.">
+  <meta name="theme-color" content="#b39ddb">
+  <meta property="og:title" content="Sathya Anand | MDM Specialist">
+  <meta property="og:description" content="Links, contact and community.">
+  <meta property="og:image" content="download.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23b39ddb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23120d1f'%3ESA%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Hide the hero until the intro is ready. The timeout reveals it if a script fails. -->
+  <script>
+    document.documentElement.classList.add('is-loading');
+    setTimeout(function () { document.documentElement.classList.remove('is-loading'); }, 2500);
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#links">Skip to links</a>
+
+  <main>
+    <header class="hero">
+      <div class="hero__copy">
+        <h1 class="hero__name">
+          <span class="hero__line">Sathya</span>
+          <span class="hero__line">Anand</span>
+        </h1>
+        <div class="hero__info">
+          <p class="hero__role">MDM Specialist @
+            <a href="https://mastech.com" target="_blank" rel="noopener">Mastech</a>
+          </p>
+          <p class="hero__bio">Informatica MDM and Google Data Analytics certified. Expert in Azure, Informatica, Python &amp; SQL for data solutions, insights, and driving innovation.</p>
+        </div>
+      </div>
+      <figure class="hero__photo">
+        <img src="profile.jpg" width="597" height="754" alt="Sathya Anand in a navy three-piece suit" fetchpriority="high">
+      </figure>
+    </header>
+
+    <nav class="links" id="links" aria-label="Profiles and community">
+      <ul>
+        <li><a class="row row--linkedin" href="https://www.linkedin.com/in/msathyaanand/" target="_blank" rel="noopener">
+          <span class="row__fill" aria-hidden="true"></span>
+          <span class="row__label">LinkedIn</span><i class="row__icon fab fa-linkedin" aria-hidden="true"></i></a></li>
+        <li><a class="row row--topmate" href="https://topmate.io/sathyaanand" target="_blank" rel="noopener">
+          <span class="row__fill" aria-hidden="true"></span>
+          <span class="row__label">Topmate</span><i class="row__icon fas fa-link" aria-hidden="true"></i></a></li>
+        <li><a class="row row--whatsapp" href="https://chat.whatsapp.com/Bh2R3HSpMUE0C9YBgNkCBe" target="_blank" rel="noopener">
+          <span class="row__fill" aria-hidden="true"></span>
+          <span class="row__label">WhatsApp</span><i class="row__icon fab fa-whatsapp" aria-hidden="true"></i></a></li>
+        <li><a class="row row--linktree" href="https://linktr.ee/sathyaanand" target="_blank" rel="noopener">
+          <span class="row__fill" aria-hidden="true"></span>
+          <span class="row__label">Linktree</span><i class="row__icon fas fa-link" aria-hidden="true"></i></a></li>
+        <li><a class="row row--x" href="https://x.com/sathyaanand345" target="_blank" rel="noopener">
+          <span class="row__fill" aria-hidden="true"></span>
+          <span class="row__label">X (Twitter)</span><i class="row__icon fab fa-x-twitter" aria-hidden="true"></i></a></li>
+      </ul>
+    </nav>
+
+    <section class="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="contact__title">Contact me</h2>
+      <ul class="contact__list">
+        <li><a class="contact__btn" href="sms:+919944511723" aria-label="Send an SMS"><i class="fas fa-comment-dots" aria-hidden="true"></i><span>Message</span></a></li>
+        <li><a class="contact__btn" href="tel:+919944511723" aria-label="Call now"><i class="fas fa-phone" aria-hidden="true"></i><span>Call</span></a></li>
+        <li><a class="contact__btn" href="mailto:msathyaanand@gmail.com" aria-label="Send an email"><i class="fas fa-envelope" aria-hidden="true"></i><span>Email</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">© <span id="year"></span> Sathya Anand. All Rights Reserved.</footer>
+</body>
+</html>

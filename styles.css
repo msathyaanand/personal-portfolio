@@ -102,6 +102,12 @@ a { color: inherit; }
 
 .footer { padding: 1.5rem var(--gutter) 2rem; border-top: 1px solid #ffffff33; color: #cfc8dd; font-size: .9rem; }
 
+.blocks__card {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  border-left: 4px solid #ff6719;
+}
 /* ---------- Loading state ---------- */
 .is-loading .hero__name, .is-loading .hero__info, .is-loading .hero__photo { visibility: hidden; }
 
